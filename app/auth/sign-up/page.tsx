@@ -15,6 +15,7 @@ import {
     useRegisterMutation,
 } from "@/lib/apis/authApi";
 import VerifyOtp from "@/components/VerifyOtp";
+import { errorAlert, successAlert } from "@/components/Toasts";
 
 export default function SignUpPage() {
     const router = useRouter();
@@ -41,15 +42,16 @@ export default function SignUpPage() {
     );
 
     // send otp
-    const handleSignUp = async () => {
+    const handleSendOtp = async () => {
         try {
             const res = await sendOtp({ email, type: "signup" }).unwrap();
 
             if (res.success) {
-                setShowOtpScreen(true); // now show OTP component
+                successAlert(`Your otp is ${res?.otp}`, "top-center");
+                setShowOtpScreen(true);
             }
         } catch (error: any) {
-            alert(error?.data?.message || "Failed to send OTP");
+            errorAlert(error?.data?.message || "Failed to send OTP", 'top-center');
         }
     };
 
@@ -80,8 +82,9 @@ export default function SignUpPage() {
                 loading={regLoading}
                 error={errorMessage || null}
                 onVerify={handleVerifyOtp}
-                onResend={() => sendOtp({ email, mode: "signup" }).unwrap()}
+                onResend={handleSendOtp}
                 redirectTo="/auth/sign-in"
+                setShowOtpScreen={setShowOtpScreen}
             />
         );
     }
@@ -122,8 +125,8 @@ export default function SignUpPage() {
 
             <Button
                 disabled={!allFieldsFilled || !passwordsMatch || otpLoading}
-                className="w-full mt-6 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-700"
-                onClick={handleSignUp}
+                className="w-full mt-6 hover:bg-purple-700 disabled:bg-gray-700"
+                onClick={handleSendOtp}
             >
                 {otpLoading ? "Sending OTP..." : "Sign Up"}
             </Button>

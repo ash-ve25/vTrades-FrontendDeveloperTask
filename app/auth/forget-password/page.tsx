@@ -12,6 +12,7 @@ import {
 } from "@/lib/apis/authApi";
 
 import VerifyOtp from "@/components/VerifyOtp";
+import { errorAlert, successAlert } from "@/components/Toasts";
 
 export default function ResetPasswordPage() {
     const router = useRouter();
@@ -25,12 +26,13 @@ export default function ResetPasswordPage() {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     // send otp
-    const handleSubmit = async () => {
+    const handleSendOtp = async () => {
         try {
             const res = await sendOtp({ email, type: "forgot" }).unwrap();
+            successAlert(`Your otp is ${res?.otp}`, "top-center");
             if (res.success) setIsModalOpen(true);
         } catch (err: any) {
-            alert(err?.data?.message || "Unable to send OTP");
+            errorAlert(err?.data?.message || "Unable to send OTP", 'top-center');
         }
     };
 
@@ -46,7 +48,7 @@ export default function ResetPasswordPage() {
             const res = await forgetPassword({ email, otp }).unwrap();
             if (res.success) {
                 router.push(`/auth/reset-password?email=${email}`);
-                return true; 
+                return true;
             }
             return false; // fallback
         } catch {
@@ -54,8 +56,7 @@ export default function ResetPasswordPage() {
         }
     };
 
-
-    // Render VerifyOtp 
+    // VerifyOtp 
     if (showOtpScreen) {
         const errorMessage =
             (error && "data" in error && (error.data as any)?.message) ||
@@ -67,8 +68,9 @@ export default function ResetPasswordPage() {
                 loading={verifyLoading}
                 error={errorMessage || null}
                 onVerify={handleVerifyOtp}
-                onResend={() => sendOtp({ email, type: "forgot" }).unwrap()}
+                onResend={handleSendOtp}
                 redirectTo={`/auth/create-new-pass?email=${email}`}
+                setShowOtpScreen={setShowOtpScreen}
             />
         );
     }
@@ -88,8 +90,8 @@ export default function ResetPasswordPage() {
 
                 <Button
                     disabled={otpLoading}
-                    className="w-[430px] bg-purple-600 hover:bg-purple-700"
-                    onClick={handleSubmit}
+                     className="w-[430px] mt-6"
+                    onClick={handleSendOtp}
                 >
                     {otpLoading ? "Sending OTP..." : "Submit"}
                 </Button>
@@ -98,8 +100,8 @@ export default function ResetPasswordPage() {
             <Modal
                 isOpen={isModalOpen}
                 onClose={handleModalClose}
-                title="OTP Sent Successfully!"
-                description="We’ve sent a One-Time Password to your email."
+                title="Link Sent Successfully!"
+                description="Check your inbox! We’ve sent you an email with instructions to reset your password."
                 buttonText="Okay"
             />
         </>

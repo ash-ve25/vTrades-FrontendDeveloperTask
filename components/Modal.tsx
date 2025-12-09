@@ -1,5 +1,6 @@
 import { FC, ReactNode } from "react";
 import { Button } from "./ui/button";
+import Image from "next/image";
 
 interface ModalProps {
   isOpen: boolean;
@@ -25,7 +26,7 @@ const Modal: FC<ModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#ffffff87]">
       <div className="bg-[#1E1E2F] text-white rounded-2xl p-8 w-[500px] h-[409px] shadow-lg text-center">
         <div className="flex justify-center mt-10 mb-8">
-          <img src={"/assets/message-icon.svg"} alt="Modal Icon" className="w-[70px]" />
+          <Image src={"/assets/message-icon.svg"} alt="Modal Icon" width={80} height={80} />
         </div>
         <h2 className="text-lg font-semibold mb-6">{title}</h2>
         <p className="text-sm text-gray-300 mb-6">{description}</p>

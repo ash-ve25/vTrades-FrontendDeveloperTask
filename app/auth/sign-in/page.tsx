@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import Modal from "@/components/Modal";
 
 import { useLoginMutation } from "@/lib/apis/authApi";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 
 export default function SignInPage() {
     const router = useRouter();
@@ -45,7 +47,7 @@ export default function SignInPage() {
         }
 
         try {
-            const res = await login({ email, password }).unwrap();
+            await login({ email, password }).unwrap();
 
             setModalTitle("Login Successful 🎉");
             setModalDescription("You are now logged in!");
@@ -80,12 +82,14 @@ export default function SignInPage() {
 
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <input
-                            type="checkbox"
+                        <Checkbox
+                            id="remember"
                             checked={remember}
                             onChange={() => setRemember((prev) => !prev)}
                         />
-                        <span className="text-sm">Remember me</span>
+                        <Label htmlFor="remember" className="text-sm">
+                            Remember me
+                        </Label>
                     </div>
 
                     <button
@@ -98,7 +102,7 @@ export default function SignInPage() {
 
                 <Button
                     disabled={isLoading}
-                    className="w-full bg-purple-600 hover:bg-purple-700"
+                    className="w-full hover:bg-purple-700"
                     onClick={handleSignIn}
                 >
                     {isLoading ? "Signing In..." : "Sign In"}

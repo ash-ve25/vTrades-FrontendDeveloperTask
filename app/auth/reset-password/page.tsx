@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import Modal from "@/components/Modal";
 
 import { useResetPasswordMutation } from "@/lib/apis/authApi";
+import { errorAlert } from "@/components/Toasts";
 
 export default function CreateNewPasswordPage() {
     const router = useRouter();
@@ -37,7 +38,7 @@ export default function CreateNewPasswordPage() {
                 setIsModalOpen(true);
             }
         } catch (err: any) {
-            alert(err?.data?.message || "Unable to update password");
+            errorAlert(err?.data?.message || "Unable to update password",'top-center');
         }
     };
 
@@ -52,7 +53,7 @@ export default function CreateNewPasswordPage() {
                 Create New Password
             </h2>
             <p className="mt-3 mb-6 text-sm text-gray-400 w-[430px]">
-                Enter your new password below. You'll use this password to sign in from now on.
+                Choose a strong and secure password to keep your account safe. Make sure it’s easy for you to remember, but hard for others to guess!
             </p>
 
             <div className="space-y-4 mt-4">
@@ -79,7 +80,7 @@ export default function CreateNewPasswordPage() {
             </div>
 
             <Button
-                className="w-full mt-6 bg-purple-600 hover:bg-purple-700"
+                className="w-full mt-10 hover:bg-purple-700"
                 onClick={handleSubmit}
                 disabled={!allFieldsFilled || !passwordsMatch || isLoading}
             >
